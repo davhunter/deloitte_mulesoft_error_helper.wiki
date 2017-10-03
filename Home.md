@@ -10,4 +10,7 @@ Errors are returned in JSON format, with the following structure:
 
 The intent, and the reason this library exists, is that every exception encountered at an organization will be not only handled consistently, but also have unique error #'s associated with them, so that clients of our APIs can built appropriate exception handling code.
 
-Typically, this project would be built internally by an organization, deployed to a remote repository, and included as a Maven dependency by other Anypoint API projects within the organization. As new types of exceptions are needed, they would be created in this project, and whatever CI tool is running should re-deploy to the remote repository. The intent is that any projects including this one as a maven dependency would be depending on version `1.0.0-SNAPSHOT` (not version 1.0, or another specific version); the intent is to have Maven continually downloading the latest JAR for this project whenever dependent projects are built, so they always have the latest exceptions included.
+# Builds
+As currently written, the POM is expecting a **remote repo**, to which this project is deployed. The remote repo is on a machine named `BuildBox`, where **Apache Archiva** is listening on port `8082`. It is set up internally in the author's environment using Jenkins to do the building and deploying to this internal, remote repo.
+
+The POM would need to be modified to work with an alternate remote repo to build correctly.
